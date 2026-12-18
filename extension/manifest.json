@@ -1,0 +1,96 @@
+{
+  "manifest_version": "0.3",
+  "name": "apple-maps-mcp",
+  "display_name": "Apple Maps",
+  "version": "1.0.0",
+  "description": "Search places, geocode, get directions and travel times, and draw map images through MapKit",
+  "long_description": "A local MCP server written in Swift that gives Claude access to Apple Maps on this Mac through MapKit, Apple's mapping framework, and nothing else.\n\nYour queries leave this Mac. MapKit sends what is asked about (search text, addresses, coordinates, place identifiers) to Apple's maps servers, which answer it. There is no account and no API key, and the server never reads your location.\n\nEvery name is MapKit's: arguments and results use MKLocalSearch.Request, MKMapItem, MKRoute and MKMapCamera property names and values, enumerations by their Swift case names, coordinates as latitude then longitude in degrees, dates in ISO 8601, distances in metres and times in seconds. Results are JSON, and every map item and every end of a route shows its name and address beside its identifier.\n\nIt covers what MapKit lets a program do: local search with region, result type, point of interest and address filters; search completion; points of interest in an area; map item lookup by identifier or GeoToolbox place descriptor; geocoding and reverse geocoding; directions with alternates, tolls and highways preferences and their geometry; travel times, transit included; map images from a region or a camera; Look Around images; and opening the Maps app. MapKit exposes no opening hours, no reviews and no transit itineraries.\n\nThe server reaches no file of yours and has no network entitlement: the App Sandbox allows only its own log folder, and MapKit's requests go through the system. Nothing needs configuring and macOS asks for no permission. The only control over this server is its own per-tool permission switch below.\n\nEvery call is logged to ~/Library/Logs/codes.eneko.mcp with its tool and how many results it returned, never the text you searched for, an address or a coordinate.\n\nEvery result is bounded. Rows come one page at a time; when a result does not hold everything, its first lines say how much there is and the exact arguments that return the rest (limit and offset). A size outside its range is moved to the nearest allowed value, and the result says which one was used. Images are one JPEG of at most 1568 pixels a side and 1.5 MB. Every call is bounded too: one that has not finished after 60 seconds is abandoned and answered with an error that says so.\n\nNot affiliated with or endorsed by Apple Inc.",
+  "author": {
+    "name": "eneko-codes",
+    "url": "https://github.com/eneko-codes"
+  },
+  "homepage": "https://github.com/eneko-codes/apple-maps-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eneko-codes/apple-maps-mcp"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "keywords": [
+    "maps",
+    "mapkit",
+    "geocoding",
+    "directions",
+    "macos",
+    "apple"
+  ],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/apple-maps-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/server/apple-maps-mcp",
+      "args": [],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "maps_status",
+      "description": "Reports the limits this server keeps to, including MKLocalPointsOfInterestRequest's maxRadius, and that requests leave this Mac. Sends nothing to Apple."
+    },
+    {
+      "name": "maps_search",
+      "description": "Searches Apple Maps for places with MKLocalSearch and an MKLocalSearch.Request. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_complete_search",
+      "description": "Suggests completions of a partly typed search with MKLocalSearchCompleter. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_search_points_of_interest",
+      "description": "Lists points of interest in an area with MKLocalPointsOfInterestRequest and MKLocalSearch. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_get_map_item",
+      "description": "Resolves one place into a full map item with MKMapItemRequest. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_geocode",
+      "description": "Turns an address into coordinates with MKGeocodingRequest. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_reverse_geocode",
+      "description": "Turns a coordinate into the places and addresses there with MKReverseGeocodingRequest. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_get_directions",
+      "description": "Calculates routes between two places with MKDirections.calculate(). The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_get_route_polyline",
+      "description": "Calculates the routes between two places and returns the geometry of one: MKRoute.polyline, read with getCoordinates(_:range:). The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_get_travel_time",
+      "description": "Estimates the time between two places with MKDirections.calculateETA(). The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_snapshot_map",
+      "description": "Draws a map image with MKMapSnapshotter. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_snapshot_look_around",
+      "description": "Draws a street-level Look Around image with MKLookAroundSceneRequest and MKLookAroundSnapshotter. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    },
+    {
+      "name": "maps_open_in_maps",
+      "description": "Opens the Maps app on this Mac showing places, with MKMapItem.openMaps(with:launchOptions:completionHandler:). It changes what is on screen, so it is visible to whoever is at the Mac. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+    }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin"
+    ]
+  }
+}
