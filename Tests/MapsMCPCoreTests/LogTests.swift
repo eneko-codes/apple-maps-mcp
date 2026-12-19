@@ -114,7 +114,7 @@ struct LogTests {
             ("maps_geocode", #"{"addressString":"Zorblax Street 12"}"#),
             ("maps_reverse_geocode", #"{"location":{"latitude":12.3456,"longitude":65.4321}}"#),
         ] {
-            let request = #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"\#(name)","arguments":\#(arguments)}}"#
+            let request = #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"\#(name)","arguments":\#(arguments)}}"#
             _ = await handler.respond(to: request)
         }
         let logged = lines.all.joined(separator: "\n")
