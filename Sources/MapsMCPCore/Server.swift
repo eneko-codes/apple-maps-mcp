@@ -3,7 +3,7 @@ import Foundation
 public enum MapsMCPServer {
 
     public static let name = "apple-maps-mcp"
-    public static let version = "1.0.0"
+    public static let version = "2.0.0"
 
     public static func run(service: any MapService) async {
         Diagnostics.started(version: version)
