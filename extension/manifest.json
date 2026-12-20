@@ -36,55 +36,55 @@
   "tools": [
     {
       "name": "maps_status",
-      "description": "Reports the limits this server keeps to, including MKLocalPointsOfInterestRequest's maxRadius, and that requests leave this Mac. Sends nothing to Apple."
+      "description": "Reports the limits this server keeps to."
     },
     {
       "name": "maps_search",
-      "description": "Searches Apple Maps for places with MKLocalSearch and an MKLocalSearch.Request. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Searches Apple Maps for places matching a text query."
     },
     {
       "name": "maps_complete_search",
-      "description": "Suggests completions of a partly typed search with MKLocalSearchCompleter. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Suggests completions for a partly typed place search."
     },
     {
       "name": "maps_search_points_of_interest",
-      "description": "Lists points of interest in an area with MKLocalPointsOfInterestRequest and MKLocalSearch. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Lists points of interest in a circle or a region."
     },
     {
       "name": "maps_get_map_item",
-      "description": "Resolves one place into a full map item with MKMapItemRequest. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Resolves a map item identifier or a place descriptor into one full map item."
     },
     {
       "name": "maps_geocode",
-      "description": "Turns an address into coordinates with MKGeocodingRequest. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Turns a postal address into map items with coordinates."
     },
     {
       "name": "maps_reverse_geocode",
-      "description": "Turns a coordinate into the places and addresses there with MKReverseGeocodingRequest. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Turns a coordinate into the map items and addresses there."
     },
     {
       "name": "maps_get_directions",
-      "description": "Calculates routes between two places with MKDirections.calculate(). The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Calculates routes with their steps between two places."
     },
     {
       "name": "maps_get_route_polyline",
-      "description": "Calculates the routes between two places and returns the geometry of one: MKRoute.polyline, read with getCoordinates(_:range:). The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Gets the coordinates that draw one route between two places."
     },
     {
       "name": "maps_get_travel_time",
-      "description": "Estimates the time between two places with MKDirections.calculateETA(). The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Estimates the travel time and distance between two places."
     },
     {
       "name": "maps_snapshot_map",
-      "description": "Draws a map image with MKMapSnapshotter. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Draws a map image of a region or a camera view."
     },
     {
       "name": "maps_snapshot_look_around",
-      "description": "Draws a street-level Look Around image with MKLookAroundSceneRequest and MKLookAroundSnapshotter. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Draws a street-level Look Around image of a coordinate or a map item."
     },
     {
       "name": "maps_open_in_maps",
-      "description": "Opens the Maps app on this Mac showing places, with MKMapItem.openMaps(with:launchOptions:completionHandler:). It changes what is on screen, so it is visible to whoever is at the Mac. The request goes to Apple's maps servers: what is asked about leaves this Mac."
+      "description": "Shows places or directions in the Maps app on this Mac."
     }
   ],
   "compatibility": {

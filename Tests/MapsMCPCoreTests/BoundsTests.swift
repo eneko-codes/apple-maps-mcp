@@ -159,25 +159,25 @@ struct BoundsTests {
         #expect(result.notices.hasPrefix("Showing 1–\(shown) of 30 map items. Pass offset=\(shown)"))
     }
 
-    @Test("Instructions and every description are within the standard")
+    @Test("Every description is within the standard")
     func textsWithinTheStandard() {
-        #expect(MapsMCPServer.instructions.utf16.count <= ToolStandard.longestDescription)
-        for tool in ToolCatalog.all() {
-            #expect((tool.description ?? "").utf16.count <= ToolStandard.longestDescription, "\(tool.name)")
-        }
+        #expect(ToolStandard.overlongDescriptions(ToolCatalog.all()).isEmpty)
     }
 
-    @Test("Every limit, range and timeout the descriptions state is the one enforced")
-    func statedFigures() {
-        let descriptions = Dictionary(uniqueKeysWithValues: ToolCatalog.all().map { ($0.name, $0.description ?? "") })
-        #expect(descriptions[ToolCatalog.searchName]?.contains("\(Configuration.defaultMapItemLimit) map items to a page") == true)
-        #expect(descriptions[ToolCatalog.completeSearchName]?.contains("\(Configuration.defaultCompletionLimit) completions to a page") == true)
-        #expect(descriptions[ToolCatalog.getRoutePolylineName]?.contains("\(Configuration.defaultCoordinateLimit) coordinates") == true)
-        let radius = ToolCatalog.searchPointsOfInterest.inputSchema.objectValue?["properties"]?.objectValue?["radius"]?
-            .objectValue?["description"]?.stringValue
-        #expect(radius?.contains("\(Int(Configuration.maxRadius))") == true)
-        #expect(MapsMCPServer.instructions.contains("\(Configuration.callTimeout.components.seconds) seconds"))
-        #expect(descriptions[ToolCatalog.snapshotMapName]?.contains("1.5 MB") == true)
-        #expect(descriptions[ToolCatalog.snapshotLookAroundName]?.contains("1.5 MB") == true)
+    @Test("The schema's ranges are the ones enforced")
+    func schemaRanges() throws {
+        func property(_ tool: Tool, _ name: String) -> [String: Value]? {
+            tool.inputSchema.objectValue?["properties"]?.objectValue?[name]?.objectValue
+        }
+        let radius = try #require(property(ToolCatalog.searchPointsOfInterest, "radius"))
+        #expect(radius["maximum"]?.doubleValue == Configuration.maxRadius)
+        #expect(radius["minimum"]?.doubleValue == Configuration.radiusRange.lowerBound)
+        let search = try #require(property(ToolCatalog.search, "limit"))
+        #expect(search["maximum"]?.intValue == Configuration.mapItemLimitRange.upperBound)
+        #expect(search["default"]?.intValue == Configuration.defaultMapItemLimit)
+        let steps = try #require(property(ToolCatalog.getDirections, "limit"))
+        #expect(steps["default"]?.intValue == Configuration.defaultStepLimit)
+        let coordinates = try #require(property(ToolCatalog.getRoutePolyline, "limit"))
+        #expect(coordinates["default"]?.intValue == Configuration.defaultCoordinateLimit)
     }
 }

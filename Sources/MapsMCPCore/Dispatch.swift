@@ -269,6 +269,11 @@ public struct MapTools: ToolHandler {
             throw ToolError.badArgument(
                 name: "arrivalDate", reason: "pass departureDate or arrivalDate, not both: MapKit takes one hint")
         }
+        if !transportTypes.contains("transit"), try arguments.optionalString("transportType") == "transit" {
+            throw ToolError.badArgument(
+                name: "transportType",
+                reason: "transit gives an estimate only; ask maps_get_travel_time for it, or use one of \(transportTypes.joined(separator: ", "))")
+        }
         return DirectionsRequest(
             source: try arguments.requiredPlace("source"), destination: try arguments.requiredPlace("destination"),
             transportType: try arguments.optionalName("transportType", in: transportTypes),

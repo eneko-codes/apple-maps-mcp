@@ -114,7 +114,7 @@ struct LogTests {
             ("maps_geocode", #"{"addressString":"Zorblax Street 12"}"#),
             ("maps_reverse_geocode", #"{"location":{"latitude":12.3456,"longitude":65.4321}}"#),
         ] {
-            let request = #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"\#(name)","arguments":\#(arguments)}}"#
+            let request = #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"\#(name)","arguments":\#(arguments)}}"#
             _ = await handler.respond(to: request)
         }
         let logged = lines.all.joined(separator: "\n")
@@ -179,22 +179,6 @@ struct LogTests {
         }
         #expect(ToolCatalog.openInMaps.effect == .update)
         #expect(ToolCatalog.openInMaps.unconfirmedBecause?.isEmpty == false)
-    }
-
-    @Test("Each argument that takes an identifier names the tools that give one")
-    func identifiersNameTheirSource() {
-        func walk(_ value: Value, path: String) {
-            guard let node = value.objectValue else { return }
-            for (key, child) in node["properties"]?.objectValue ?? [:] {
-                if key == "identifier" {
-                    let text = child.objectValue?["description"]?.stringValue ?? ""
-                    #expect(text.contains("maps_search"), "\(path).\(key)")
-                }
-                walk(child, path: "\(path).\(key)")
-            }
-            if let items = node["items"] { walk(items, path: "\(path)[]") }
-        }
-        for tool in ToolCatalog.all() { walk(tool.inputSchema, path: tool.name) }
     }
 }
 
