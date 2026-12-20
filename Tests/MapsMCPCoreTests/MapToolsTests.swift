@@ -20,7 +20,7 @@ struct MapToolsTests {
             #expect(tool.annotations.readOnlyHint == Self.readTools.contains(tool.name), "\(tool.name)")
             #expect(tool.annotations.destructiveHint == false)
         }
-        #expect(ToolStandard.overlongTexts(instructions: MapsMCPServer.instructions, catalog: ToolCatalog.all()).isEmpty)
+        #expect(ToolStandard.overlongDescriptions(ToolCatalog.all()).isEmpty)
     }
 
     @Test("No property declares its type as a union, at any depth")
@@ -326,6 +326,7 @@ struct MapToolsTests {
         let transit = await call(ToolCatalog.getDirectionsName, arguments, service: service)
         #expect(transit.isError)
         #expect(transit.text.contains("automobile, walking, cycling, any"))
+        #expect(transit.text.contains(ToolCatalog.getTravelTimeName))
     }
 
     @Test("No route is an error that names the cause")
@@ -371,6 +372,7 @@ struct MapToolsTests {
             ToolCatalog.getRoutePolylineName, Fixtures.trip.merging(["routeIndex": 1]) { $1 }, service: service)
         #expect(outOfRange.isError)
         #expect(outOfRange.text.contains("MapKit returned 1 route"))
+        #expect(outOfRange.text.contains("requestsAlternateRoutes=true"))
     }
 
     @Test("A map snapshot returns text then one image, and wants a region or a camera")

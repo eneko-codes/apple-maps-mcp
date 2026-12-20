@@ -67,7 +67,8 @@ public enum ToolError: Error, Equatable {
         case .routeIndexOutOfRange(let index, let count):
             return """
                 routeIndex=\(index) is not a route: MapKit returned \(count) \
-                \(count == 1 ? "route" : "routes"), numbered from 0.
+                \(count == 1 ? "route" : "routes"), numbered from 0. A route after the first \
+                exists only with requestsAlternateRoutes=true.
                 """
 
         case .mapKit(let code, let detail):

@@ -10,7 +10,7 @@ Read-only server except `maps_open_in_maps`, which only shows places in the Maps
 
 ## What this is
 
-A local MCP server (Swift 6, stdio transport) exposing MapKit. **Queries leave the Mac** for Apple's maps servers: say so in README, instructions and every tool description (`VersionTests` checks it). No account, no key, no user location.
+A local MCP server (Swift 6, stdio transport) exposing MapKit. **Queries leave the Mac** for Apple's maps servers: say so in the README and declare openWorldHint on every tool that sends a query. No account, no key, no user location.
 ## Apple frameworks
 
 [MapKit](https://developer.apple.com/documentation/mapkit): `MKLocalSearch`, `MKLocalSearchCompleter`, `MKLocalPointsOfInterestRequest`, `MKMapItemRequest`, `MKGeocodingRequest`, `MKReverseGeocodingRequest`, `MKDirections`, `MKMapSnapshotter`, `MKLookAroundSceneRequest`, `MKLookAroundSnapshotter`, `MKMapItem.openMaps`. [GeoToolbox](https://developer.apple.com/documentation/geotoolbox) `PlaceDescriptor`. No `CLGeocoder` or `MKPlacemark`: both are deprecated since macOS 26.

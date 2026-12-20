@@ -65,14 +65,13 @@ struct VersionTests {
         #expect(script.contains("grep -q \"$IDENTIFIER\""))
     }
 
-    @Test("Every text says that queries leave this Mac")
+    @Test("The README says that queries leave this Mac")
     func networkIsStated() throws {
-        #expect(MapsMCPServer.instructions.contains("QUERIES LEAVE THIS MAC"))
         let readme = try String(
             contentsOf: Self.repositoryRoot.appending(path: "README.md"), encoding: .utf8)
         #expect(readme.contains("leave this Mac"))
         for tool in ToolCatalog.all() where tool.name != ToolCatalog.statusName {
-            #expect(tool.description?.contains("Apple's maps servers") == true, "\(tool.name)")
+            #expect(tool.annotations.openWorldHint == true, "\(tool.name)")
         }
     }
 
