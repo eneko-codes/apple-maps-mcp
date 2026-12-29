@@ -1,14 +1,29 @@
 import MapKit
 
 enum MapKitNames {
-    static let pointOfInterestCategories: [(name: String, value: MKPointOfInterestCategory)] = [
+    static let pointOfInterestCategories: [(name: String, value: MKPointOfInterestCategory)] = {
+        guard #available(macOS 27.0, *) else { return categoriesBeforeMacOS27 }
+        return categoriesBeforeMacOS27 + [
+            ("airportTerminal", .airportTerminal),
+            ("automotiveDealership", .automotiveDealership),
+            ("commercialVehicleDealership", .commercialVehicleDealership),
+            ("informationBooth", .informationBooth),
+            ("motorbikeDealership", .motorbikeDealership),
+            ("picnicArea", .picnicArea),
+            ("rangerStation", .rangerStation),
+            ("restArea", .restArea),
+            ("scenicView", .scenicView),
+            ("ticketOffice", .ticketOffice),
+            ("visitorCenter", .visitorCenter),
+        ]
+    }()
+
+    private static let categoriesBeforeMacOS27: [(name: String, value: MKPointOfInterestCategory)] = [
         ("animalService", .animalService),
         ("airport", .airport),
-        ("airportTerminal", .airportTerminal),
         ("amusementPark", .amusementPark),
         ("aquarium", .aquarium),
         ("atm", .atm),
-        ("automotiveDealership", .automotiveDealership),
         ("automotiveRepair", .automotiveRepair),
         ("bakery", .bakery),
         ("bank", .bank),
@@ -22,7 +37,6 @@ enum MapKitNames {
         ("campground", .campground),
         ("carRental", .carRental),
         ("castle", .castle),
-        ("commercialVehicleDealership", .commercialVehicleDealership),
         ("conventionCenter", .conventionCenter),
         ("distillery", .distillery),
         ("evCharger", .evCharger),
@@ -38,7 +52,6 @@ enum MapKitNames {
         ("hiking", .hiking),
         ("hospital", .hospital),
         ("hotel", .hotel),
-        ("informationBooth", .informationBooth),
         ("kayaking", .kayaking),
         ("landmark", .landmark),
         ("laundry", .laundry),
@@ -46,7 +59,6 @@ enum MapKitNames {
         ("mailbox", .mailbox),
         ("marina", .marina),
         ("miniGolf", .miniGolf),
-        ("motorbikeDealership", .motorbikeDealership),
         ("movieTheater", .movieTheater),
         ("museum", .museum),
         ("musicVenue", .musicVenue),
@@ -56,18 +68,14 @@ enum MapKitNames {
         ("park", .park),
         ("parking", .parking),
         ("pharmacy", .pharmacy),
-        ("picnicArea", .picnicArea),
         ("planetarium", .planetarium),
         ("police", .police),
         ("postOffice", .postOffice),
         ("publicTransport", .publicTransport),
-        ("rangerStation", .rangerStation),
-        ("restArea", .restArea),
         ("restaurant", .restaurant),
         ("restroom", .restroom),
         ("rockClimbing", .rockClimbing),
         ("rvPark", .rvPark),
-        ("scenicView", .scenicView),
         ("school", .school),
         ("skatePark", .skatePark),
         ("skating", .skating),
@@ -80,9 +88,7 @@ enum MapKitNames {
         ("swimming", .swimming),
         ("tennis", .tennis),
         ("theater", .theater),
-        ("ticketOffice", .ticketOffice),
         ("university", .university),
-        ("visitorCenter", .visitorCenter),
         ("winery", .winery),
         ("volleyball", .volleyball),
         ("zoo", .zoo),

@@ -44,7 +44,7 @@ Opening hours and other place card content, reviews, transit itineraries (transi
 
 ## Requirements
 
-macOS 27.0 or later on Apple silicon, Xcode 27.2 or later to build.
+macOS 26.0 or later on Apple silicon, Xcode 27.2 or later to build. Eleven point of interest categories that MapKit added in macOS 27 (such as `scenicView` and `visitorCenter`) are offered only on macOS 27.
 
 ## Build
 
