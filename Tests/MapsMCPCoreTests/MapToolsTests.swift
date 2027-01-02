@@ -34,12 +34,13 @@ struct MapToolsTests {
         for tool in ToolCatalog.all() { walk(tool.inputSchema, path: tool.name) }
     }
 
-    @Test("The names a schema offers are MapKit's, and the point of interest list holds all 84 categories")
+    @Test("The names a schema offers are MapKit's, and the point of interest list holds all of this system's categories: 84 from macOS 27, 73 before")
     func names() {
+        let expected = if #available(macOS 27.0, *) { 84 } else { 73 }
         let categories = MapKitNames.pointOfInterestCategories.map(\.name)
-        #expect(categories.count == 84)
-        #expect(Set(categories).count == 84)
-        #expect(Set(MapKitNames.pointOfInterestCategories.map(\.value.rawValue)).count == 84)
+        #expect(categories.count == expected)
+        #expect(Set(categories).count == expected)
+        #expect(Set(MapKitNames.pointOfInterestCategories.map(\.value.rawValue)).count == expected)
     }
 
     @Test("An unknown tool and an argument a tool does not take are refused")

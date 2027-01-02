@@ -30,7 +30,7 @@ swift test
 
 ## Architecture
 
-**Apple silicon only, deliberately**, as `apple-calendar-mcp`: `pack.sh` builds arm64 alone and fails otherwise. Minimum macOS 27.0; do not use symbols that exist only in the 27.3 SDK, so that Xcode 27.2 can build it.
+**Apple silicon only, deliberately**, as `apple-calendar-mcp`: `pack.sh` builds arm64 alone and fails otherwise. Minimum macOS 26.0: gate anything newer behind `#available(macOS 27.0, *)`, as the eleven point of interest categories in `MapKitNames.swift` are; do not use symbols that exist only in the 27.3 SDK, so that Xcode 27.2 can build it.
 
 **App Sandbox and the log folder only.** MapKit's requests go through a system service, so the network entitlement is not needed; `VersionTests` holds `entitlements.plist` to the sandbox and `/Library/Logs/codes.eneko.mcp/`.
 

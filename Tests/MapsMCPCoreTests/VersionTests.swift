@@ -90,11 +90,11 @@ struct VersionTests {
                 == ["/Library/Logs/codes.eneko.mcp/"])
     }
 
-    @Test("Package.swift requires macOS 27.0")
+    @Test("Package.swift requires macOS 26.0")
     func minimumSystem() throws {
         let package = try String(
             contentsOf: Self.repositoryRoot.appending(path: "Package.swift"), encoding: .utf8)
-        #expect(package.contains(".macOS(\"27.0\")"))
+        #expect(package.contains(".macOS(\"26.0\")"))
     }
 
     @Test("The manifest has no user setting and passes the server no argument")
